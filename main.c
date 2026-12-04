@@ -1,3 +1,28 @@
+///*
+ * Atividade Grafos e localização de municípios
+ *
+ * REQUISITOS: Linux ou WSL, com gcc, make e curl instalados.
+ *
+ * COMPILAÇÃO (a partir da raiz do repositório):
+ *
+ *   Opção 1, com o Makefile:
+ *     make
+ *
+ *   Opção 2, manualmente:
+ *     mkdir -p build
+ *     gcc -std=c11 -Wall -Wextra -Wpedantic -O2 -Iinclude src/main.c src/municipios.c src/grafo.c src/caixeiro_viajante.c -Llib -libge -lm -Wl,-rpath,'$ORIGIN/../lib' -o build/atividade
+ *
+ * EXECUÇÃO (a partir da raiz do repositório):
+ *
+ *   ./build/atividade --offline        executa todas as questões usando dados/municipios.csv
+ *   ./build/atividade --offline 9     executa só uma questão (1, 2, 3, 5, 6, 7, 8 ou 9(questão da avaliação))
+ *   ./build/atividade 9                usa a API do IBGE pela internet (pode demorar)
+ *
+ * A questão 9 lê pelo teclado o número de cidades e as distâncias entre cada
+ * par, e mostra as conexões de até 50 km.
+ */
+
+ 
 #include <stdio.h>
 #include <string.h>
 #include "atividade.h"
