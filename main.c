@@ -2,9 +2,6 @@
 #include <string.h>
 #include "atividade.h"
 
-#define MAX_CIDADES 100
-#define DISTANCIA_MAXIMA 50.0
-
 typedef struct {
     int indice;
     double distancia;
@@ -146,56 +143,5 @@ int main(int argc, char *argv[])
         maisVizinhos(&lista);
     if (questao == 0 || questao == 8)
         return caixeiroViajante() ? 0 : 1;
-    return 0;
-
-    int n;
- 
-    int grafo[MAX_CIDADES][MAX_CIDADES] = {0};
-    
-    float distancias[MAX_CIDADES][MAX_CIDADES] = {0.0};
-
-    printf("Digite o numero de cidades (max %d): ", MAX_CIDADES);
-    scanf("%d", &n);
-
-    if (n <= 0 || n > MAX_CIDADES) {
-        printf("Numero de cidades invalido.\n");
-        return 1;
-    }
-
-    printf("\nInforme a distancia (em km) entre os pares de cidades:\n");
-    for (int i = 0; i < n; i++) {
-        for (int j = i + 1; j < n; j++) {
-            float dist;
-            printf("Distancia entre Cidade %d e Cidade %d: ", i, j);
-            scanf("%f", &dist);
-
-            distancias[i][j] = dist;
-            distancias[j][i] = dist;
-
-          
-            if (dist > 0 && dist <= DISTANCIA_MAXIMA) {
-                grafo[i][j] = 1;
-                grafo[j][i] = 1; // Grafo não-direcionado (ida e volta)
-            }
-        }
-    }
-
-
-    printf("\n--- Conexoes do Grafo (Ate %.0f km) ---\n", DISTANCIA_MAXIMA);
-    for (int i = 0; i < n; i++) {
-        printf("Cidade %d esta conectada com: ", i);
-        int tem_conexao = 0;
-        for (int j = 0; j < n; j++) {
-            if (grafo[i][j] == 1) {
-                printf("Cidade %d (%.1f km) | ", j, distancias[i][j]);
-                tem_conexao = 1;
-            }
-        }
-        if (!tem_conexao) {
-            printf("Nenhuma cidade");
-        }
-        printf("\n");
-    }
-
     return 0;
 }
